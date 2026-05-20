@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/lib/auth";
 import { useAuth, primaryRole, dashboardPathFor } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,6 +45,7 @@ function AuthPage() {
     }
     setBusy(true);
     try {
+      const supabase = await getSupabase();
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
           email,
