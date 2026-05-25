@@ -33,7 +33,7 @@ function Users() {
     if (error) toast.error(error.message); else { toast.success("Role added"); load(); }
   };
   const removeRole = async (user_id: string, role: string) => {
-    await supabase.from("user_roles").delete().eq("user_id", user_id).eq("role", role);
+    await supabase.from("user_roles").delete().eq("user_id", user_id).eq("role", role as any);
     load();
   };
 
