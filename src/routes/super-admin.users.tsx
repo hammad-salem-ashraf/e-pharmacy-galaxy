@@ -56,7 +56,7 @@ function Users() {
               <TableCell>
                 <Select onValueChange={(v) => addRole(u.id, v)}>
                   <SelectTrigger className="h-8 w-40"><SelectValue placeholder="Add role" /></SelectTrigger>
-                  <SelectContent>{ROLES.filter((r) => !(roleMap[u.id] ?? []).includes(r)).map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
+                  <SelectContent>{ROLES.filter((r) => !(roleMap[u.id] ?? []).includes(r)).map((r) => <SelectItem key={r} value={r as string}>{r}</SelectItem>)}</SelectContent>
                 </Select>
               </TableCell>
             </TableRow>
