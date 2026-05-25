@@ -14,6 +14,20 @@ import { Route as PharmacyAdminRouteImport } from './routes/pharmacy-admin'
 import { Route as PatientRouteImport } from './routes/patient'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
+import { Route as PharmacyAdminIndexRouteImport } from './routes/pharmacy-admin.index'
+import { Route as PatientIndexRouteImport } from './routes/patient.index'
+import { Route as SuperAdminUsersRouteImport } from './routes/super-admin.users'
+import { Route as SuperAdminPharmaciesRouteImport } from './routes/super-admin.pharmacies'
+import { Route as SuperAdminMedicinesRouteImport } from './routes/super-admin.medicines'
+import { Route as PharmacyAdminProfileRouteImport } from './routes/pharmacy-admin.profile'
+import { Route as PharmacyAdminPrescriptionsRouteImport } from './routes/pharmacy-admin.prescriptions'
+import { Route as PharmacyAdminOrdersRouteImport } from './routes/pharmacy-admin.orders'
+import { Route as PharmacyAdminMedicinesRouteImport } from './routes/pharmacy-admin.medicines'
+import { Route as PatientPrescriptionsRouteImport } from './routes/patient.prescriptions'
+import { Route as PatientOrdersRouteImport } from './routes/patient.orders'
+import { Route as PatientCartRouteImport } from './routes/patient.cart'
+import { Route as PatientBrowseRouteImport } from './routes/patient.browse'
 
 const SuperAdminRoute = SuperAdminRouteImport.update({
   id: '/super-admin',
@@ -40,34 +54,179 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const PharmacyAdminIndexRoute = PharmacyAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PharmacyAdminRoute,
+} as any)
+const PatientIndexRoute = PatientIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PatientRoute,
+} as any)
+const SuperAdminUsersRoute = SuperAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminPharmaciesRoute = SuperAdminPharmaciesRouteImport.update({
+  id: '/pharmacies',
+  path: '/pharmacies',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminMedicinesRoute = SuperAdminMedicinesRouteImport.update({
+  id: '/medicines',
+  path: '/medicines',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const PharmacyAdminProfileRoute = PharmacyAdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PharmacyAdminRoute,
+} as any)
+const PharmacyAdminPrescriptionsRoute =
+  PharmacyAdminPrescriptionsRouteImport.update({
+    id: '/prescriptions',
+    path: '/prescriptions',
+    getParentRoute: () => PharmacyAdminRoute,
+  } as any)
+const PharmacyAdminOrdersRoute = PharmacyAdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => PharmacyAdminRoute,
+} as any)
+const PharmacyAdminMedicinesRoute = PharmacyAdminMedicinesRouteImport.update({
+  id: '/medicines',
+  path: '/medicines',
+  getParentRoute: () => PharmacyAdminRoute,
+} as any)
+const PatientPrescriptionsRoute = PatientPrescriptionsRouteImport.update({
+  id: '/prescriptions',
+  path: '/prescriptions',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientOrdersRoute = PatientOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientCartRoute = PatientCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => PatientRoute,
+} as any)
+const PatientBrowseRoute = PatientBrowseRouteImport.update({
+  id: '/browse',
+  path: '/browse',
+  getParentRoute: () => PatientRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/patient': typeof PatientRoute
-  '/pharmacy-admin': typeof PharmacyAdminRoute
-  '/super-admin': typeof SuperAdminRoute
+  '/patient': typeof PatientRouteWithChildren
+  '/pharmacy-admin': typeof PharmacyAdminRouteWithChildren
+  '/super-admin': typeof SuperAdminRouteWithChildren
+  '/patient/browse': typeof PatientBrowseRoute
+  '/patient/cart': typeof PatientCartRoute
+  '/patient/orders': typeof PatientOrdersRoute
+  '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/pharmacy-admin/medicines': typeof PharmacyAdminMedicinesRoute
+  '/pharmacy-admin/orders': typeof PharmacyAdminOrdersRoute
+  '/pharmacy-admin/prescriptions': typeof PharmacyAdminPrescriptionsRoute
+  '/pharmacy-admin/profile': typeof PharmacyAdminProfileRoute
+  '/super-admin/medicines': typeof SuperAdminMedicinesRoute
+  '/super-admin/pharmacies': typeof SuperAdminPharmaciesRoute
+  '/super-admin/users': typeof SuperAdminUsersRoute
+  '/patient/': typeof PatientIndexRoute
+  '/pharmacy-admin/': typeof PharmacyAdminIndexRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/patient': typeof PatientRoute
-  '/pharmacy-admin': typeof PharmacyAdminRoute
-  '/super-admin': typeof SuperAdminRoute
+  '/patient/browse': typeof PatientBrowseRoute
+  '/patient/cart': typeof PatientCartRoute
+  '/patient/orders': typeof PatientOrdersRoute
+  '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/pharmacy-admin/medicines': typeof PharmacyAdminMedicinesRoute
+  '/pharmacy-admin/orders': typeof PharmacyAdminOrdersRoute
+  '/pharmacy-admin/prescriptions': typeof PharmacyAdminPrescriptionsRoute
+  '/pharmacy-admin/profile': typeof PharmacyAdminProfileRoute
+  '/super-admin/medicines': typeof SuperAdminMedicinesRoute
+  '/super-admin/pharmacies': typeof SuperAdminPharmaciesRoute
+  '/super-admin/users': typeof SuperAdminUsersRoute
+  '/patient': typeof PatientIndexRoute
+  '/pharmacy-admin': typeof PharmacyAdminIndexRoute
+  '/super-admin': typeof SuperAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/patient': typeof PatientRoute
-  '/pharmacy-admin': typeof PharmacyAdminRoute
-  '/super-admin': typeof SuperAdminRoute
+  '/patient': typeof PatientRouteWithChildren
+  '/pharmacy-admin': typeof PharmacyAdminRouteWithChildren
+  '/super-admin': typeof SuperAdminRouteWithChildren
+  '/patient/browse': typeof PatientBrowseRoute
+  '/patient/cart': typeof PatientCartRoute
+  '/patient/orders': typeof PatientOrdersRoute
+  '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/pharmacy-admin/medicines': typeof PharmacyAdminMedicinesRoute
+  '/pharmacy-admin/orders': typeof PharmacyAdminOrdersRoute
+  '/pharmacy-admin/prescriptions': typeof PharmacyAdminPrescriptionsRoute
+  '/pharmacy-admin/profile': typeof PharmacyAdminProfileRoute
+  '/super-admin/medicines': typeof SuperAdminMedicinesRoute
+  '/super-admin/pharmacies': typeof SuperAdminPharmaciesRoute
+  '/super-admin/users': typeof SuperAdminUsersRoute
+  '/patient/': typeof PatientIndexRoute
+  '/pharmacy-admin/': typeof PharmacyAdminIndexRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/patient' | '/pharmacy-admin' | '/super-admin'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/patient'
+    | '/pharmacy-admin'
+    | '/super-admin'
+    | '/patient/browse'
+    | '/patient/cart'
+    | '/patient/orders'
+    | '/patient/prescriptions'
+    | '/pharmacy-admin/medicines'
+    | '/pharmacy-admin/orders'
+    | '/pharmacy-admin/prescriptions'
+    | '/pharmacy-admin/profile'
+    | '/super-admin/medicines'
+    | '/super-admin/pharmacies'
+    | '/super-admin/users'
+    | '/patient/'
+    | '/pharmacy-admin/'
+    | '/super-admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/patient' | '/pharmacy-admin' | '/super-admin'
+  to:
+    | '/'
+    | '/auth'
+    | '/patient/browse'
+    | '/patient/cart'
+    | '/patient/orders'
+    | '/patient/prescriptions'
+    | '/pharmacy-admin/medicines'
+    | '/pharmacy-admin/orders'
+    | '/pharmacy-admin/prescriptions'
+    | '/pharmacy-admin/profile'
+    | '/super-admin/medicines'
+    | '/super-admin/pharmacies'
+    | '/super-admin/users'
+    | '/patient'
+    | '/pharmacy-admin'
+    | '/super-admin'
   id:
     | '__root__'
     | '/'
@@ -75,14 +234,28 @@ export interface FileRouteTypes {
     | '/patient'
     | '/pharmacy-admin'
     | '/super-admin'
+    | '/patient/browse'
+    | '/patient/cart'
+    | '/patient/orders'
+    | '/patient/prescriptions'
+    | '/pharmacy-admin/medicines'
+    | '/pharmacy-admin/orders'
+    | '/pharmacy-admin/prescriptions'
+    | '/pharmacy-admin/profile'
+    | '/super-admin/medicines'
+    | '/super-admin/pharmacies'
+    | '/super-admin/users'
+    | '/patient/'
+    | '/pharmacy-admin/'
+    | '/super-admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
-  PatientRoute: typeof PatientRoute
-  PharmacyAdminRoute: typeof PharmacyAdminRoute
-  SuperAdminRoute: typeof SuperAdminRoute
+  PatientRoute: typeof PatientRouteWithChildren
+  PharmacyAdminRoute: typeof PharmacyAdminRouteWithChildren
+  SuperAdminRoute: typeof SuperAdminRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -122,15 +295,170 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/super-admin/': {
+      id: '/super-admin/'
+      path: '/'
+      fullPath: '/super-admin/'
+      preLoaderRoute: typeof SuperAdminIndexRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/pharmacy-admin/': {
+      id: '/pharmacy-admin/'
+      path: '/'
+      fullPath: '/pharmacy-admin/'
+      preLoaderRoute: typeof PharmacyAdminIndexRouteImport
+      parentRoute: typeof PharmacyAdminRoute
+    }
+    '/patient/': {
+      id: '/patient/'
+      path: '/'
+      fullPath: '/patient/'
+      preLoaderRoute: typeof PatientIndexRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/super-admin/users': {
+      id: '/super-admin/users'
+      path: '/users'
+      fullPath: '/super-admin/users'
+      preLoaderRoute: typeof SuperAdminUsersRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/pharmacies': {
+      id: '/super-admin/pharmacies'
+      path: '/pharmacies'
+      fullPath: '/super-admin/pharmacies'
+      preLoaderRoute: typeof SuperAdminPharmaciesRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/medicines': {
+      id: '/super-admin/medicines'
+      path: '/medicines'
+      fullPath: '/super-admin/medicines'
+      preLoaderRoute: typeof SuperAdminMedicinesRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/pharmacy-admin/profile': {
+      id: '/pharmacy-admin/profile'
+      path: '/profile'
+      fullPath: '/pharmacy-admin/profile'
+      preLoaderRoute: typeof PharmacyAdminProfileRouteImport
+      parentRoute: typeof PharmacyAdminRoute
+    }
+    '/pharmacy-admin/prescriptions': {
+      id: '/pharmacy-admin/prescriptions'
+      path: '/prescriptions'
+      fullPath: '/pharmacy-admin/prescriptions'
+      preLoaderRoute: typeof PharmacyAdminPrescriptionsRouteImport
+      parentRoute: typeof PharmacyAdminRoute
+    }
+    '/pharmacy-admin/orders': {
+      id: '/pharmacy-admin/orders'
+      path: '/orders'
+      fullPath: '/pharmacy-admin/orders'
+      preLoaderRoute: typeof PharmacyAdminOrdersRouteImport
+      parentRoute: typeof PharmacyAdminRoute
+    }
+    '/pharmacy-admin/medicines': {
+      id: '/pharmacy-admin/medicines'
+      path: '/medicines'
+      fullPath: '/pharmacy-admin/medicines'
+      preLoaderRoute: typeof PharmacyAdminMedicinesRouteImport
+      parentRoute: typeof PharmacyAdminRoute
+    }
+    '/patient/prescriptions': {
+      id: '/patient/prescriptions'
+      path: '/prescriptions'
+      fullPath: '/patient/prescriptions'
+      preLoaderRoute: typeof PatientPrescriptionsRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/orders': {
+      id: '/patient/orders'
+      path: '/orders'
+      fullPath: '/patient/orders'
+      preLoaderRoute: typeof PatientOrdersRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/cart': {
+      id: '/patient/cart'
+      path: '/cart'
+      fullPath: '/patient/cart'
+      preLoaderRoute: typeof PatientCartRouteImport
+      parentRoute: typeof PatientRoute
+    }
+    '/patient/browse': {
+      id: '/patient/browse'
+      path: '/browse'
+      fullPath: '/patient/browse'
+      preLoaderRoute: typeof PatientBrowseRouteImport
+      parentRoute: typeof PatientRoute
+    }
   }
 }
+
+interface PatientRouteChildren {
+  PatientBrowseRoute: typeof PatientBrowseRoute
+  PatientCartRoute: typeof PatientCartRoute
+  PatientOrdersRoute: typeof PatientOrdersRoute
+  PatientPrescriptionsRoute: typeof PatientPrescriptionsRoute
+  PatientIndexRoute: typeof PatientIndexRoute
+}
+
+const PatientRouteChildren: PatientRouteChildren = {
+  PatientBrowseRoute: PatientBrowseRoute,
+  PatientCartRoute: PatientCartRoute,
+  PatientOrdersRoute: PatientOrdersRoute,
+  PatientPrescriptionsRoute: PatientPrescriptionsRoute,
+  PatientIndexRoute: PatientIndexRoute,
+}
+
+const PatientRouteWithChildren =
+  PatientRoute._addFileChildren(PatientRouteChildren)
+
+interface PharmacyAdminRouteChildren {
+  PharmacyAdminMedicinesRoute: typeof PharmacyAdminMedicinesRoute
+  PharmacyAdminOrdersRoute: typeof PharmacyAdminOrdersRoute
+  PharmacyAdminPrescriptionsRoute: typeof PharmacyAdminPrescriptionsRoute
+  PharmacyAdminProfileRoute: typeof PharmacyAdminProfileRoute
+  PharmacyAdminIndexRoute: typeof PharmacyAdminIndexRoute
+}
+
+const PharmacyAdminRouteChildren: PharmacyAdminRouteChildren = {
+  PharmacyAdminMedicinesRoute: PharmacyAdminMedicinesRoute,
+  PharmacyAdminOrdersRoute: PharmacyAdminOrdersRoute,
+  PharmacyAdminPrescriptionsRoute: PharmacyAdminPrescriptionsRoute,
+  PharmacyAdminProfileRoute: PharmacyAdminProfileRoute,
+  PharmacyAdminIndexRoute: PharmacyAdminIndexRoute,
+}
+
+const PharmacyAdminRouteWithChildren = PharmacyAdminRoute._addFileChildren(
+  PharmacyAdminRouteChildren,
+)
+
+interface SuperAdminRouteChildren {
+  SuperAdminMedicinesRoute: typeof SuperAdminMedicinesRoute
+  SuperAdminPharmaciesRoute: typeof SuperAdminPharmaciesRoute
+  SuperAdminUsersRoute: typeof SuperAdminUsersRoute
+  SuperAdminIndexRoute: typeof SuperAdminIndexRoute
+}
+
+const SuperAdminRouteChildren: SuperAdminRouteChildren = {
+  SuperAdminMedicinesRoute: SuperAdminMedicinesRoute,
+  SuperAdminPharmaciesRoute: SuperAdminPharmaciesRoute,
+  SuperAdminUsersRoute: SuperAdminUsersRoute,
+  SuperAdminIndexRoute: SuperAdminIndexRoute,
+}
+
+const SuperAdminRouteWithChildren = SuperAdminRoute._addFileChildren(
+  SuperAdminRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
-  PatientRoute: PatientRoute,
-  PharmacyAdminRoute: PharmacyAdminRoute,
-  SuperAdminRoute: SuperAdminRoute,
+  PatientRoute: PatientRouteWithChildren,
+  PharmacyAdminRoute: PharmacyAdminRouteWithChildren,
+  SuperAdminRoute: SuperAdminRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

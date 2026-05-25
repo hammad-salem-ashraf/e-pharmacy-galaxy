@@ -1,38 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { RequireRole } from "@/components/RequireRole";
-import { DashboardShell, PlaceholderCard } from "@/components/DashboardShell";
-import { LayoutDashboard, Package, ShoppingCart, FileText, BarChart3, Building2 } from "lucide-react";
+import { DashboardShell } from "@/components/DashboardShell";
+import { LayoutDashboard, Pill, ClipboardList, FileText, Building2 } from "lucide-react";
 
 export const Route = createFileRoute("/pharmacy-admin")({
   component: () => (
     <RequireRole role="pharmacy_admin">
-      <PharmacyAdmin />
+      <DashboardShell
+        title="Pharmacy Console"
+        roleLabel="Pharmacy Admin"
+        nav={[
+          { label: "Overview", icon: LayoutDashboard, to: "/pharmacy-admin" },
+          { label: "Pharmacy profile", icon: Building2, to: "/pharmacy-admin/profile" },
+          { label: "Medicines", icon: Pill, to: "/pharmacy-admin/medicines" },
+          { label: "Orders", icon: ClipboardList, to: "/pharmacy-admin/orders" },
+          { label: "Prescriptions", icon: FileText, to: "/pharmacy-admin/prescriptions" },
+        ]}
+      >
+        <Outlet />
+      </DashboardShell>
     </RequireRole>
   ),
 });
-
-function PharmacyAdmin() {
-  return (
-    <DashboardShell
-      title="Pharmacy Console"
-      roleLabel="Pharmacy Admin"
-      nav={[
-        { label: "Overview", icon: LayoutDashboard },
-        { label: "Pharmacy profile", icon: Building2 },
-        { label: "Inventory", icon: Package },
-        { label: "Orders", icon: ShoppingCart },
-        { label: "Prescriptions", icon: FileText },
-        { label: "Reports", icon: BarChart3 },
-      ]}
-    >
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <PlaceholderCard title="Medicine inventory" desc="Add, edit, and track stock and expiry dates for your pharmacy only." />
-        <PlaceholderCard title="Order queue" desc="Approve patient orders and update lifecycle status." />
-        <PlaceholderCard title="Prescriptions" desc="Review uploaded prescriptions before approving orders." />
-        <PlaceholderCard title="Pricing" desc="Manage prices for your medicines." />
-        <PlaceholderCard title="Sales reports" desc="Pharmacy-specific revenue and order analytics." />
-        <PlaceholderCard title="Pharmacy profile" desc="Manage name, location, license, contacts." />
-      </div>
-    </DashboardShell>
-  );
-}

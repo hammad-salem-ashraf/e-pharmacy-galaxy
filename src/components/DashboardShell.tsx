@@ -1,8 +1,14 @@
 import { ReactNode } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Pill, LogOut } from "lucide-react";
+
+export type NavItem = {
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  to: string;
+};
 
 export function DashboardShell({
   title,
@@ -12,11 +18,12 @@ export function DashboardShell({
 }: {
   title: string;
   roleLabel: string;
-  nav: { label: string; icon: React.ComponentType<{ className?: string }> }[];
+  nav: NavItem[];
   children: ReactNode;
 }) {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const handleSignOut = async () => {
     await signOut();
@@ -33,14 +40,20 @@ export function DashboardShell({
           {roleLabel}
         </div>
         <nav className="flex-1 px-2 space-y-1">
-          {nav.map(({ label, icon: Icon }) => (
-            <button
-              key={label}
-              className="w-full flex items-center gap-2 rounded-md px-3 py-2 text-sm text-left hover:bg-accent text-muted-foreground hover:text-foreground"
-            >
-              <Icon className="h-4 w-4" /> {label}
-            </button>
-          ))}
+          {nav.map(({ label, icon: Icon, to }) => {
+            const active = pathname === to || (to !== "/" && pathname.startsWith(to + "/"));
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={`w-full flex items-center gap-2 rounded-md px-3 py-2 text-sm text-left hover:bg-accent ${
+                  active ? "bg-accent text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-4 w-4" /> {label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="border-t p-4 text-xs text-muted-foreground truncate">
           {user?.email}
@@ -65,7 +78,6 @@ export function PlaceholderCard({ title, desc }: { title: string; desc: string }
     <div className="rounded-lg border bg-card p-5">
       <h3 className="font-medium">{title}</h3>
       <p className="text-sm text-muted-foreground mt-1">{desc}</p>
-      <p className="text-xs text-muted-foreground mt-3 italic">Module coming next iteration.</p>
     </div>
   );
 }
