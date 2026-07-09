@@ -3,6 +3,8 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Pill, LogOut } from "lucide-react";
+import { NotificationsBell } from "@/components/NotificationsBell";
+
 
 export type NavItem = {
   label: string;
