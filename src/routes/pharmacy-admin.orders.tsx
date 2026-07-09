@@ -4,9 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { fmtMoney, fmtDateTime } from "@/lib/format";
 import { toast } from "sonner";
+import { MessageSquare } from "lucide-react";
+import { OrderChat } from "@/components/OrderChat";
+
 
 export const Route = createFileRoute("/pharmacy-admin/orders")({
   component: Orders,
@@ -17,6 +21,7 @@ const STATUSES = ["pending","confirmed","packed","shipped","delivered","cancelle
 function Orders() {
   const { user } = useAuth();
   const [orders, setOrders] = useState<any[]>([]);
+  const [openChat, setOpenChat] = useState<Record<string, boolean>>({});
 
   const load = async () => {
     if (!user) return;
@@ -60,11 +65,18 @@ function Orders() {
               </div>
             ))}
           </div>
-          <div className="text-xs text-muted-foreground mt-3">
-            Deliver to: {o.delivery_address}{o.phone && ` · ${o.phone}`}
+          <div className="flex items-center justify-between mt-3">
+            <div className="text-xs text-muted-foreground">
+              Deliver to: {o.delivery_address}{o.phone && ` · ${o.phone}`}
+            </div>
+            <Button variant="outline" size="sm" onClick={() => setOpenChat((p) => ({ ...p, [o.id]: !p[o.id] }))}>
+              <MessageSquare className="h-4 w-4 mr-1" /> {openChat[o.id] ? "Hide chat" : "Chat with patient"}
+            </Button>
           </div>
+          {openChat[o.id] && <div className="mt-3"><OrderChat orderId={o.id} /></div>}
         </Card>
       ))}
     </div>
   );
 }
+
