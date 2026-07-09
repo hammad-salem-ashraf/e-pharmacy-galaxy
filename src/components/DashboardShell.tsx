@@ -65,10 +65,14 @@ export function DashboardShell({
       <div className="flex-1 flex flex-col">
         <header className="border-b px-6 py-3 flex items-center justify-between">
           <h1 className="text-lg font-semibold">{title}</h1>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4 mr-2" /> Sign out
-          </Button>
+          <div className="flex items-center gap-1">
+            <NotificationsBell />
+            <Button variant="ghost" size="sm" onClick={handleSignOut}>
+              <LogOut className="h-4 w-4 mr-2" /> Sign out
+            </Button>
+          </div>
         </header>
+
         <main className="flex-1 p-6 overflow-auto">{children}</main>
       </div>
     </div>
