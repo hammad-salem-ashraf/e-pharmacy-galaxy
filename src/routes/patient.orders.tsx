@@ -4,8 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { fmtMoney, fmtDateTime } from "@/lib/format";
-import { Loader2 } from "lucide-react";
+import { Loader2, MessageSquare } from "lucide-react";
+import { OrderChat } from "@/components/OrderChat";
+
 
 export const Route = createFileRoute("/patient/orders")({
   component: Orders,
