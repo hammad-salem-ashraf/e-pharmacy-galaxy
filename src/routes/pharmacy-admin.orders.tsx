@@ -4,9 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { fmtMoney, fmtDateTime } from "@/lib/format";
 import { toast } from "sonner";
+import { MessageSquare } from "lucide-react";
+import { OrderChat } from "@/components/OrderChat";
+
 
 export const Route = createFileRoute("/pharmacy-admin/orders")({
   component: Orders,
