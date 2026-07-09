@@ -27,6 +27,7 @@ function Orders() {
   const { user } = useAuth();
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [openChat, setOpenChat] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!user) return;
@@ -66,9 +67,16 @@ function Orders() {
               </div>
             ))}
           </div>
-          <div className="text-xs text-muted-foreground mt-3">Deliver to: {o.delivery_address}</div>
+          <div className="flex items-center justify-between mt-3">
+            <div className="text-xs text-muted-foreground">Deliver to: {o.delivery_address}</div>
+            <Button variant="outline" size="sm" onClick={() => setOpenChat((p) => ({ ...p, [o.id]: !p[o.id] }))}>
+              <MessageSquare className="h-4 w-4 mr-1" /> {openChat[o.id] ? "Hide chat" : "Chat with pharmacy"}
+            </Button>
+          </div>
+          {openChat[o.id] && <div className="mt-3"><OrderChat orderId={o.id} /></div>}
         </Card>
       ))}
     </div>
   );
 }
+
