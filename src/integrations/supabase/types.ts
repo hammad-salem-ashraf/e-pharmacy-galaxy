@@ -106,6 +106,13 @@ export type Database = {
             referencedRelation: "pharmacies"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "medicines_pharmacy_id_fkey"
+            columns: ["pharmacy_id"]
+            isOneToOne: false
+            referencedRelation: "public_pharmacies"
+            referencedColumns: ["id"]
+          },
         ]
       }
       messages: {
@@ -270,6 +277,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "orders_pharmacy_id_fkey"
+            columns: ["pharmacy_id"]
+            isOneToOne: false
+            referencedRelation: "public_pharmacies"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "orders_prescription_id_fkey"
             columns: ["prescription_id"]
             isOneToOne: false
@@ -401,11 +415,41 @@ export type Database = {
             referencedRelation: "pharmacies"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "user_roles_pharmacy_id_fkey"
+            columns: ["pharmacy_id"]
+            isOneToOne: false
+            referencedRelation: "public_pharmacies"
+            referencedColumns: ["id"]
+          },
         ]
       }
     }
     Views: {
-      [_ in never]: never
+      public_pharmacies: {
+        Row: {
+          created_at: string | null
+          id: string | null
+          location: string | null
+          name: string | null
+          status: Database["public"]["Enums"]["pharmacy_status"] | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string | null
+          location?: string | null
+          name?: string | null
+          status?: Database["public"]["Enums"]["pharmacy_status"] | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string | null
+          location?: string | null
+          name?: string | null
+          status?: Database["public"]["Enums"]["pharmacy_status"] | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       get_user_roles: {
