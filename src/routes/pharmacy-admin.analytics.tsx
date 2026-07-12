@@ -21,7 +21,7 @@ export const Route = createFileRoute("/pharmacy-admin/analytics")({
   component: Analytics,
 });
 
-const FULFILLED = ["confirmed", "packed", "shipped", "delivered"];
+const FULFILLED = ["confirmed", "packed", "shipped", "delivered"] as const;
 const LOW_STOCK = 10;
 
 function Analytics() {

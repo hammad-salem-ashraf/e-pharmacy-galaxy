@@ -19,7 +19,7 @@ export const Route = createFileRoute("/super-admin/analytics")({
   component: Analytics,
 });
 
-const FULFILLED = ["confirmed", "packed", "shipped", "delivered"];
+const FULFILLED = ["confirmed", "packed", "shipped", "delivered"] as const;
 
 function Analytics() {
   const [daily, setDaily] = useState<{ date: string; revenue: number; orders: number }[]>([]);

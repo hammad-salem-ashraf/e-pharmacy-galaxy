@@ -20,10 +20,12 @@ import { Route as PatientIndexRouteImport } from './routes/patient.index'
 import { Route as SuperAdminUsersRouteImport } from './routes/super-admin.users'
 import { Route as SuperAdminPharmaciesRouteImport } from './routes/super-admin.pharmacies'
 import { Route as SuperAdminMedicinesRouteImport } from './routes/super-admin.medicines'
+import { Route as SuperAdminAnalyticsRouteImport } from './routes/super-admin.analytics'
 import { Route as PharmacyAdminProfileRouteImport } from './routes/pharmacy-admin.profile'
 import { Route as PharmacyAdminPrescriptionsRouteImport } from './routes/pharmacy-admin.prescriptions'
 import { Route as PharmacyAdminOrdersRouteImport } from './routes/pharmacy-admin.orders'
 import { Route as PharmacyAdminMedicinesRouteImport } from './routes/pharmacy-admin.medicines'
+import { Route as PharmacyAdminAnalyticsRouteImport } from './routes/pharmacy-admin.analytics'
 import { Route as PatientPrescriptionsRouteImport } from './routes/patient.prescriptions'
 import { Route as PatientOrdersRouteImport } from './routes/patient.orders'
 import { Route as PatientCartRouteImport } from './routes/patient.cart'
@@ -84,6 +86,11 @@ const SuperAdminMedicinesRoute = SuperAdminMedicinesRouteImport.update({
   path: '/medicines',
   getParentRoute: () => SuperAdminRoute,
 } as any)
+const SuperAdminAnalyticsRoute = SuperAdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const PharmacyAdminProfileRoute = PharmacyAdminProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -103,6 +110,11 @@ const PharmacyAdminOrdersRoute = PharmacyAdminOrdersRouteImport.update({
 const PharmacyAdminMedicinesRoute = PharmacyAdminMedicinesRouteImport.update({
   id: '/medicines',
   path: '/medicines',
+  getParentRoute: () => PharmacyAdminRoute,
+} as any)
+const PharmacyAdminAnalyticsRoute = PharmacyAdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => PharmacyAdminRoute,
 } as any)
 const PatientPrescriptionsRoute = PatientPrescriptionsRouteImport.update({
@@ -136,10 +148,12 @@ export interface FileRoutesByFullPath {
   '/patient/cart': typeof PatientCartRoute
   '/patient/orders': typeof PatientOrdersRoute
   '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/pharmacy-admin/analytics': typeof PharmacyAdminAnalyticsRoute
   '/pharmacy-admin/medicines': typeof PharmacyAdminMedicinesRoute
   '/pharmacy-admin/orders': typeof PharmacyAdminOrdersRoute
   '/pharmacy-admin/prescriptions': typeof PharmacyAdminPrescriptionsRoute
   '/pharmacy-admin/profile': typeof PharmacyAdminProfileRoute
+  '/super-admin/analytics': typeof SuperAdminAnalyticsRoute
   '/super-admin/medicines': typeof SuperAdminMedicinesRoute
   '/super-admin/pharmacies': typeof SuperAdminPharmaciesRoute
   '/super-admin/users': typeof SuperAdminUsersRoute
@@ -154,10 +168,12 @@ export interface FileRoutesByTo {
   '/patient/cart': typeof PatientCartRoute
   '/patient/orders': typeof PatientOrdersRoute
   '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/pharmacy-admin/analytics': typeof PharmacyAdminAnalyticsRoute
   '/pharmacy-admin/medicines': typeof PharmacyAdminMedicinesRoute
   '/pharmacy-admin/orders': typeof PharmacyAdminOrdersRoute
   '/pharmacy-admin/prescriptions': typeof PharmacyAdminPrescriptionsRoute
   '/pharmacy-admin/profile': typeof PharmacyAdminProfileRoute
+  '/super-admin/analytics': typeof SuperAdminAnalyticsRoute
   '/super-admin/medicines': typeof SuperAdminMedicinesRoute
   '/super-admin/pharmacies': typeof SuperAdminPharmaciesRoute
   '/super-admin/users': typeof SuperAdminUsersRoute
@@ -176,10 +192,12 @@ export interface FileRoutesById {
   '/patient/cart': typeof PatientCartRoute
   '/patient/orders': typeof PatientOrdersRoute
   '/patient/prescriptions': typeof PatientPrescriptionsRoute
+  '/pharmacy-admin/analytics': typeof PharmacyAdminAnalyticsRoute
   '/pharmacy-admin/medicines': typeof PharmacyAdminMedicinesRoute
   '/pharmacy-admin/orders': typeof PharmacyAdminOrdersRoute
   '/pharmacy-admin/prescriptions': typeof PharmacyAdminPrescriptionsRoute
   '/pharmacy-admin/profile': typeof PharmacyAdminProfileRoute
+  '/super-admin/analytics': typeof SuperAdminAnalyticsRoute
   '/super-admin/medicines': typeof SuperAdminMedicinesRoute
   '/super-admin/pharmacies': typeof SuperAdminPharmaciesRoute
   '/super-admin/users': typeof SuperAdminUsersRoute
@@ -199,10 +217,12 @@ export interface FileRouteTypes {
     | '/patient/cart'
     | '/patient/orders'
     | '/patient/prescriptions'
+    | '/pharmacy-admin/analytics'
     | '/pharmacy-admin/medicines'
     | '/pharmacy-admin/orders'
     | '/pharmacy-admin/prescriptions'
     | '/pharmacy-admin/profile'
+    | '/super-admin/analytics'
     | '/super-admin/medicines'
     | '/super-admin/pharmacies'
     | '/super-admin/users'
@@ -217,10 +237,12 @@ export interface FileRouteTypes {
     | '/patient/cart'
     | '/patient/orders'
     | '/patient/prescriptions'
+    | '/pharmacy-admin/analytics'
     | '/pharmacy-admin/medicines'
     | '/pharmacy-admin/orders'
     | '/pharmacy-admin/prescriptions'
     | '/pharmacy-admin/profile'
+    | '/super-admin/analytics'
     | '/super-admin/medicines'
     | '/super-admin/pharmacies'
     | '/super-admin/users'
@@ -238,10 +260,12 @@ export interface FileRouteTypes {
     | '/patient/cart'
     | '/patient/orders'
     | '/patient/prescriptions'
+    | '/pharmacy-admin/analytics'
     | '/pharmacy-admin/medicines'
     | '/pharmacy-admin/orders'
     | '/pharmacy-admin/prescriptions'
     | '/pharmacy-admin/profile'
+    | '/super-admin/analytics'
     | '/super-admin/medicines'
     | '/super-admin/pharmacies'
     | '/super-admin/users'
@@ -337,6 +361,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminMedicinesRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/super-admin/analytics': {
+      id: '/super-admin/analytics'
+      path: '/analytics'
+      fullPath: '/super-admin/analytics'
+      preLoaderRoute: typeof SuperAdminAnalyticsRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/pharmacy-admin/profile': {
       id: '/pharmacy-admin/profile'
       path: '/profile'
@@ -363,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: '/medicines'
       fullPath: '/pharmacy-admin/medicines'
       preLoaderRoute: typeof PharmacyAdminMedicinesRouteImport
+      parentRoute: typeof PharmacyAdminRoute
+    }
+    '/pharmacy-admin/analytics': {
+      id: '/pharmacy-admin/analytics'
+      path: '/analytics'
+      fullPath: '/pharmacy-admin/analytics'
+      preLoaderRoute: typeof PharmacyAdminAnalyticsRouteImport
       parentRoute: typeof PharmacyAdminRoute
     }
     '/patient/prescriptions': {
@@ -416,6 +454,7 @@ const PatientRouteWithChildren =
   PatientRoute._addFileChildren(PatientRouteChildren)
 
 interface PharmacyAdminRouteChildren {
+  PharmacyAdminAnalyticsRoute: typeof PharmacyAdminAnalyticsRoute
   PharmacyAdminMedicinesRoute: typeof PharmacyAdminMedicinesRoute
   PharmacyAdminOrdersRoute: typeof PharmacyAdminOrdersRoute
   PharmacyAdminPrescriptionsRoute: typeof PharmacyAdminPrescriptionsRoute
@@ -424,6 +463,7 @@ interface PharmacyAdminRouteChildren {
 }
 
 const PharmacyAdminRouteChildren: PharmacyAdminRouteChildren = {
+  PharmacyAdminAnalyticsRoute: PharmacyAdminAnalyticsRoute,
   PharmacyAdminMedicinesRoute: PharmacyAdminMedicinesRoute,
   PharmacyAdminOrdersRoute: PharmacyAdminOrdersRoute,
   PharmacyAdminPrescriptionsRoute: PharmacyAdminPrescriptionsRoute,
@@ -436,6 +476,7 @@ const PharmacyAdminRouteWithChildren = PharmacyAdminRoute._addFileChildren(
 )
 
 interface SuperAdminRouteChildren {
+  SuperAdminAnalyticsRoute: typeof SuperAdminAnalyticsRoute
   SuperAdminMedicinesRoute: typeof SuperAdminMedicinesRoute
   SuperAdminPharmaciesRoute: typeof SuperAdminPharmaciesRoute
   SuperAdminUsersRoute: typeof SuperAdminUsersRoute
@@ -443,6 +484,7 @@ interface SuperAdminRouteChildren {
 }
 
 const SuperAdminRouteChildren: SuperAdminRouteChildren = {
+  SuperAdminAnalyticsRoute: SuperAdminAnalyticsRoute,
   SuperAdminMedicinesRoute: SuperAdminMedicinesRoute,
   SuperAdminPharmaciesRoute: SuperAdminPharmaciesRoute,
   SuperAdminUsersRoute: SuperAdminUsersRoute,
@@ -463,13 +505,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
